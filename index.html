@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Who's Cuter?</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #fff0f5;
+      padding-top: 50px;
+    }
+    h1 {
+      color: #ff3399;
+    }
+    .choice {
+      display: inline-block;
+      padding: 20px 40px;
+      margin: 20px;
+      font-size: 24px;
+      border-radius: 12px;
+      cursor: pointer;
+      background-color: #ff99cc;
+      color: white;
+      transition: all 0.5s ease;
+    }
+    .choice:hover {
+      background-color: #ff66aa;
+    }
+    .hidden {
+      opacity: 0.3;      /* fades/shades out */
+      pointer-events: none; /* can't click */
+    }
+    #cuteMessage {
+      display: none;
+      font-size: 28px;
+      margin-top: 40px;
+      color: #ff0066;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Who's Cuter?</h1>
+
+  <div id="hector" class="choice">Hector</div>
+  <div id="alondra" class="choice">Alondra</div>
+
+  <div id="cuteMessage">You're the cutest, Alondra! 💖</div>
+
+  <script>
+    const hector = document.getElementById('hector');
+    const alondra = document.getElementById('alondra');
+    const message = document.getElementById('cuteMessage');
+
+    // Clicking Hector shades him out
+    hector.addEventListener('click', () => {
+      hector.classList.add('hidden');
+    });
+
+    // Clicking Alondra shows the cute message
+    alondra.addEventListener('click', () => {
+      hector.classList.add('hidden'); // in case Hector is still visible
+      alondra.classList.add('hidden');
+      message.style.display = 'block';
+    });
+  </script>
+
+</body>
+</html>
